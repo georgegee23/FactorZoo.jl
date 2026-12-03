@@ -1,0 +1,14 @@
+*.jl.*.cov
+*.jl.cov
+*.jl.mem
+lcov.info
+/Manifest.toml
+/Manifest-v*.toml
+/docs/Manifest.toml
+/docs/Manifest-v*.toml
+/docs/build/
+
+# Vendor data and caches built from it: never commit or upload.
+/examples/data/
+
+.claude/settings.local.json
