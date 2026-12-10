@@ -9,6 +9,7 @@ once settled.
 """
 module FactorZoo
 
+include("utils.jl")
 # Factors are added here one at a time, each with its spec, docstring and tests.
 
 end
