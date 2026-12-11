@@ -1,102 +1,80 @@
-# FactorZoo: progress
+# Progress: FactorZoo.jl
 
-Status: `-` not started · skip · learn · quick review · in progress · solid · confirmed · needs review
-AI level: by hand · pair · delegate
+Sessions since last Mentor review: 3 (placement, git, count_interior_gaps; setup and the 2026-12-11 migration not counted)
 
-| Topic | Status | AI level |
-|---|---|---|
-| 0.1 Environments | skip | pair |
-| 0.2 Revise loop and tests | solid | pair |
-| 0.3 Git in small steps | solid | pair |
-| 0.4 Reading Julia errors | skip | pair |
-| 1.1 Shape, frequency, timestamps | - | by hand |
-| 1.2 Units and scale | - | by hand |
-| 1.3 What a missing value means | in progress | by hand |
-| 1.4 Suspicious values | - | by hand |
-| 1.5 Identifiers and survivorship | - | by hand |
-| 1.6 Audit the loader | - | by hand |
-| 2.1 Why momentum | - | by hand |
-| 2.2 Writing the spec | - | by hand |
-| 2.3 Compounding and log returns | - | by hand |
-| 2.4 Examples before code | - | by hand |
-| 2.5 Implement for one series | - | by hand |
-| 2.6 Test, then test the tests | in progress | by hand |
-| 3.1 Reference implementations | - | by hand |
-| 3.2 Mutation testing | - | by hand |
-| 3.3 Simulated data | - | by hand |
-| 3.4 Properties and invariants | - | by hand |
-| 3.5 Audit an AI-written factor | - | by hand |
-| 4.1 Matrices and TimeArrays | - | by hand |
-| 4.2 One function, many shapes | - | by hand |
-| 4.3 Performance basics | - | by hand |
-| 4.4 Generating methods | - | by hand |
-| 5.1 Timing and alignment | - | by hand |
-| 5.2 Information coefficient | - | by hand |
-| 5.3 Quantiles, spread, turnover | - | by hand |
-| 5.4 Decay | - | by hand |
-| 5.5 Significance, factor zoo | - | by hand |
-| 5.6 Writing up a factor | - | by hand |
-| Units 6–10 | - | by hand |
+## Scoreboard
+- Cold questions passed: 0/0 (none asked yet; placement probes are logged under Rolled Summary)
+- Predictions right: counted from 2026-12-11. Known misses before then: `Pkg.test` stops at the first failure; ~150 stocks with interior gaps (actual 0); "only `Float64[]` catches a missing guard".
+- Review drills caught: 0/0
 
-## Holes
+## Topics
 
-- Revise: "struct changes need a restart" is outdated on Julia ≥ 1.12. Patched (shown by experiment).
-- Stdlibs: "loaded when Julia starts" → available from any environment via `@stdlib` on `LOAD_PATH`. Patched.
-- `.gitignore`: a directory pattern (`/examples/data/`) ignores everything inside it. Patched (saw it with `git status --ignored -u`).
-- What to track: library vs research-environment Manifests; code vs data; tracking ≠ publishing. Patched (student edited .gitignore and made the first commit, a5ff71b).
-- Git areas: thought `git add` "pushes"; working folder → staging → history → remote. Patched (predicted staged-vs-modified correctly).
-- `Pkg.test`: predicted it stops at the first failure; each `@test` records the error and the run continues. Patched (saw 5 errors).
-- `NaN` vs `missing`: value of `Float64` vs its own type; `isnan(missing)` is `missing`, so `||` order matters (`ismissing` first). Patched.
-- Dispatch looks at the container's type, not its contents: `Union{Missing,Float64}[0.1, 0.2]` is rejected by `AbstractVector{Float64}`; `<:` and invariance. Patched.
-- Predicate vs value: first wrote `ismissing(v) || isnan(v)` on the whole vector, then `.||` (which doesn't short-circuit per element). Patched: `isgap(x)` on one element.
-- Exports: an internal name needs `FactorZoo.f` or `using FactorZoo: f`; doctests see only exports. Patched.
-- Dependencies: added Missings.jl thinking it was needed for `missing`. Patched (removed with `Pkg.rm`).
-- Test redundancy: said only `Float64[]` catches a missing guard; three all-gap tests did too. Patched (planted the bug, 5 errors as predicted).
+Status terms (from the skill): in progress · solid · confirmed · needs review. Statuses marked *old* were given under the earlier, looser definitions and need a cold question before they count.
 
-## Recurring slips
+| Topic | Status (Date) | AI Level | Route | Next Decay Check | Probes Used (angles only) |
+|---|---|---|---|---|---|
+| 0.1 Environments | solid *old*, placement (2026-12-03) | Pair | Spec | cold Q due | which environment `using` resolves from; stdlib availability |
+| 0.2 Revise loop and tests | solid *old* (2026-12-03) | Pair | Spec | cold Q due | Revise and struct redefinition |
+| 0.3 Git in small steps | solid *old* (2026-12-03) | Pair | Spec | cold Q due | gitignore directory pattern; what to track; staged vs modified |
+| 0.4 Reading Julia errors | solid *old*, placement (2026-12-03) | Pair | Spec | cold Q due | placement probe (angle not recorded) |
+| 1.1 Shape, frequency, timestamps | - | By hand | - | - | - |
+| 1.2 Units and scale | - | By hand | - | - | - |
+| 1.3 What a missing value means | in progress (2026-12-09) | By hand | Build | - | - |
+| 1.4 Suspicious values | - | By hand | - | - | - |
+| 1.5 Identifiers and survivorship | - | By hand | - | - | - |
+| 1.6 Audit the loader | - | By hand | - | - | - |
+| 2.1 Why momentum | - | By hand | - | - | - |
+| 2.2 Writing the spec | - | By hand | - | - | - |
+| 2.3 Compounding and log returns | - | By hand | - | - | - |
+| 2.4 Examples before code | - | By hand | - | - | - |
+| 2.5 Implement for one series | - | By hand | - | - | - |
+| 2.6 Test, then test the tests | in progress (2026-12-09) | By hand | Build | - | - |
+| 3.1 Reference implementations | - | By hand | - | - | - |
+| 3.2 Mutation testing | - | By hand | - | - | - |
+| 3.3 Simulated data | - | By hand | - | - | - |
+| 3.4 Properties and invariants | - | By hand | - | - | - |
+| 3.5 Audit an AI-written factor | - | By hand | - | - | - |
+| 4.1 Matrices and TimeArrays | - | By hand | - | - | - |
+| 4.2 One function, many shapes | - | By hand | - | - | - |
+| 4.3 Performance basics | - | By hand | - | - | - |
+| 4.4 Generating methods | - | By hand | - | - | - |
+| 5.1 Timing and alignment | - | By hand | - | - | - |
+| 5.2 Information coefficient | - | By hand | - | - | - |
+| 5.3 Quantiles, spread, turnover | - | By hand | - | - | - |
+| 5.4 Decay | - | By hand | - | - | - |
+| 5.5 Significance, factor zoo | - | By hand | - | - | - |
+| 5.6 Writing up a factor | - | By hand | - | - | - |
+| Units 6–10 | - | By hand | - | - | - |
 
-- Read the name in an error message letter by letter (`FactorsZoo` typo; "load_data.jl worked" taken to mean FactorZoo was loaded). Seen once; watch.
+Routes for topics not yet started are set once the core ideas are nominated (Phase 0 step 3, not done yet).
 
-## Open threads (max 3)
+## Open Holes
+- None open. Patched holes are listed under Rolled Summary.
 
-1. Runs of `0.0` returns: vendor-filled weeks or genuinely no trading? Returns alone can't tell; needs volume or prices. (Unit 1.3/1.4)
-2. `returns_to_index` after finding no interior `NaN`s in the data: is the interior-gap rule still needed? Still open: invalidate the whole series or only after the gap; strict `Float64` signature.
-3. `NaN` mixes "data missing" with "computation undefined" (zero volatility → 0/0). `count_interior_gaps` on a factor's output would count those. (Unit 6)
+## Open Debts (Max 3)
+- `examples/load_data.jl`: AI-built Core piece, reclassified when the loader rule changed. It turns empty cells into `NaN` and errors on non-numeric cells. Steps 2, 3, 5 pending (audit in 1.6). Real-data results that pass through it are provisional until repaid. (opened 2026-12-11)
 
-Parked for 1.4: is the max of exactly 300 a vendor cap, and is the min near −100 a cap or the natural limit?
+## Open Deep-Dive Threads (Max 3)
+- Runs of `0.0` returns: vendor-filled weeks or genuinely no trading? Returns alone can't tell; needs volume or prices. (Unit 1.3/1.4) (opened 2026-12-09)
+- `returns_to_index` after finding no interior `NaN`s in the data: is the interior-gap rule still needed? Still open: invalidate the whole series or only after the gap; strict `Float64` signature. (opened 2026-12-09)
+- `NaN` mixes "data missing" with "computation undefined" (zero volatility gives 0/0); `count_interior_gaps` on a factor's output would count those. (Unit 6) (opened 2026-12-09)
 
-## Project notes
+## Next Step
+- Before more real data: fix the doctest blank line (`src/utils.jl:13`, CI docs job red); start `learning/decisions.md` (learner writes); nominate core ideas (Phase 0 step 3).
+- Piece: learner chooses between the loader audit (1.6, repays the debt) and the `returns_to_index` spec (thread 2).
+- Planned cold question: what does `f(x::AbstractVector{Float64})` do with `Union{Missing,Float64}[0.1, 0.2]`, and why? (topic 1.3)
+- Mode: ask at startup (Sprint or Full).
 
-- 2026-12-03: skeleton set up by the AI. The package has no factors yet. The
-  examples environment has FactorZoo, Alphalytics, TimeSeries and XLSX;
-  `examples/load_data.jl` loads the returns workbook (not yet reviewed).
+## Recent Sessions (Keep Last 5)
+- **2026-12-03** | Piece: Unit 0 placement | Cold Q: n/a (4 placement probes) | Max hint: not recorded | Predictions: not counted | Note: 0.1 and 0.4 skipped; holes on Revise structs and stdlibs patched by experiment; ran two probes before predicting.
+- **2026-12-03** | Piece: first commit (0.3 git) | Cold Q: n/a | Max hint: not recorded | Predictions: not counted | Note: decided what to track (examples Manifest yes, vendor data no) and made commit a5ff71b.
+- **2026-12-09** | Piece: `count_interior_gaps` | Cold Q: not asked (planned git-staging check skipped) | Max hint: L3 (syntax lines for assignment and for flipping a predicate) | Predictions: not counted | Note: full loop; real data gave 0 interior gaps against a guess of ~150, and a planted `NaN` confirmed the pipeline sees gaps.
+- **2026-12-11** | Piece: migration to the lindy-tutor-mentor skill | Cold Q: n/a | Max hint: none | Predictions: n/a | Note: progress.md moved to the new template; `learning/analysis-rules.md` copied; loader logged as debt.
 
-## Session log
-
-### 2026-12-03
-Covered: setup only.
-Project: skeleton, examples environment, loader, learning files.
-
-### 2026-12-03 (placement)
-Covered: Unit 0 placement (4 items).
-Status: 0.1 - -> skip; 0.4 - -> skip; 0.2 - -> quick review; 0.3 - -> learn.
-Holes: Revise struct redefinition (patched); stdlib availability (patched); gitignore directory patterns (open); what to track in git (open).
-Project: none yet. Next: 0.3 by making the first commit (decide what is tracked and why), then Unit 1.
-Note: student ran 1(a)/(b) before predicting; prompted to predict first for the rest.
-
-### 2026-12-03 (git)
-Covered: 0.3 git — tracking vs publishing, .gitignore rules, staging vs committing.
-Status: 0.3 learn -> solid; 0.2 quick review -> solid.
-Holes: gitignore directory patterns (patched); git add ≠ push (patched).
-Project: first commit a5ff71b by the student (examples Manifest tracked, data ignored). Next: Unit 1 placement, then explore the data.
-Open threads: none.
-Next: Unit 1. Cold check on git staging next session.
-
-### 2026-12-09 (count_interior_gaps)
-Covered: first function through the whole loop. Spec (interior gaps only; `NaN` and `missing` both count; all-gap and empty give 0), examples as tests first, implementation, planted bug, break-it cases, real data. Also: `NaN` vs `missing`, dispatch and `<:`, predicates, `||` order, exports, doctests, environments (`--project=examples`), dependency hygiene.
-Status: 1.3 - -> in progress; 2.6 - -> in progress (practised on a helper, not yet on a factor).
-Holes: Pkg.test behaviour, NaN vs missing, container-type dispatch, predicate vs value, exports, Missings dependency, test redundancy (all patched).
-Project: `count_interior_gaps` in `src/utils.jl`: internal (not exported), `RealVec` signature (lenient, because it is a diagnostic), local `isgap`, guard for no valid values, counts on a view. 15 tests in `test/test_utils.jl`, all green; removing the guard gave 5 errors as predicted.
-Real data: predicted ~150 stocks with interior gaps, worst ~30. Result: 0. Verified the pipeline by planting one interior `NaN` in a copied column (gave 1), so every `NaN` in the data is leading or trailing.
-Decisions: diagnostics are lenient about input types, computations are strict; missing data becomes `NaN` once, at load.
-Next: student commits the green state. Next session opens with open thread 2 (`returns_to_index` spec). Cold check: what does `f(x::AbstractVector{Float64})` do with `Union{Missing,Float64}[0.1, 0.2]`, and why?
+## Rolled Summary (Older Sessions)
+- **2026-12-03 setup:** skeleton, examples environment (FactorZoo, Alphalytics, TimeSeries, XLSX) and loader built by the AI.
+- **2026-12-09 detail:** `count_interior_gaps` in `src/utils.jl` is internal, has a lenient `RealVec` signature (it is a diagnostic), a local `isgap`, a guard for no valid values, and counts on a view. 15 tests in `test/test_utils.jl`; removing the guard gave 5 errors, as predicted. Commit b5d8936, pushed to GitHub; tests green on Julia 1.10, 1 and pre-release; docs job red on the doctest.
+- **Decisions to move into `learning/decisions.md` (learner writes):** convert percent returns to decimals once, at load; missing data becomes `NaN` once, at load; diagnostics accept lenient input types, computations are strict. Also log the 2026-12-09 interior-gap count as a profiling pass.
+- **Patched holes:** Revise struct redefinition; stdlib availability; gitignore directory patterns; what to track; `git add` is not a push; `Pkg.test` keeps going after an error; `NaN` vs `missing` and `||` order; dispatch looks at the container type (`<:`, invariance); predicate vs value (`.||` does not short-circuit per element); exports and qualified names; unneeded Missings dependency; test redundancy.
+- **Recurring error pattern (watch):** reading names in error messages letter by letter (`FactorsZoo`; "load_data.jl worked" taken to mean FactorZoo was loaded). Seen once.
+- **Parked for 1.4:** is the maximum of exactly 300 a vendor cap, and is the minimum near −100 a cap or the natural limit?

@@ -1,0 +1,1 @@
+Before any work in this repository, read `.claude/skills/lindy-tutor-mentor/SKILL.md` and `learning/progress.md` (if present) and follow them. Load the reference files that `SKILL.md` names when they apply. They override your default of finishing tasks for me.

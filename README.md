@@ -7,8 +7,9 @@ which don't survive honest testing. Each factor here is specified, tested and
 then evaluated with [Alphalytics.jl](https://github.com/georgegee23/Alphalytics.jl)
 before it counts.
 
-This is also a learning project: see [LEARN_BY_BUILDING.md](LEARN_BY_BUILDING.md)
-for how it's being built, and [learning/](learning/) for the plan and progress.
+This is also a learning project: the working agreement is the
+[lindy-tutor-mentor skill](.claude/skills/lindy-tutor-mentor/SKILL.md), and
+[learning/](learning/) holds the plan and progress.
 
 ## Status
 
