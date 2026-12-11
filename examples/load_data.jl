@@ -28,7 +28,8 @@ The first call reads the Excel file (slow) and caches the result in
 `examples/data/`; later calls read the cache. Pass `refresh = true` to rebuild it.
 """
 function load_returns(; refresh::Bool = false)
-    if !refresh && isfile(CACHE_FILE) && mtime(CACHE_FILE) >= mtime(XLSX_FILE)
+    if !refresh && isfile(CACHE_FILE) && mtime(CACHE_FILE) >= mtime(XLSX_FILE) &&
+    mtime(CACHE_FILE) >= mtime(@__FILE__)
         try
             return deserialize(CACHE_FILE)
         catch err   # caches don't survive some Julia upgrades; rebuild instead
@@ -38,10 +39,16 @@ function load_returns(; refresh::Bool = false)
     raw = XLSX.readxlsx(XLSX_FILE)["Values"][:]      # Matrix{Any}; row 1 is the header
     header = raw[1, :]
     header[1] == "Date" || error("expected 'Date' in cell A1, found $(repr(header[1]))")
+    
     dates = Date.(raw[2:end, 1])
+    allunique(dates) || error("duplicate dates")
+    
     ids   = Symbol.(string.(header[2:end]))
+    allunique(ids) || error("duplicate ids")
+    
     vals  = _cell.(raw[2:end, 2:end])
-    ta = TimeArray(dates, vals, ids)                  # errors on unsorted or duplicate dates
+    ta = TimeArray(dates, vals, ids)     
+    
     serialize(CACHE_FILE, ta)
     return ta
 end
