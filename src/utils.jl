@@ -10,7 +10,6 @@ Interior NaN values are those that sit between non-gap values in a vector. Also,
 
 # Examples
 ```jldoctest
-
 julia> FactorZoo.count_interior_gaps([0.1, NaN, 0.2])
 1
 julia> FactorZoo.count_interior_gaps([0.1, NaN, missing, 0.2])
