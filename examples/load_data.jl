@@ -1,5 +1,6 @@
-# Data loader for the examples. AI-written plumbing: review it before trusting it
-# (Unit 1). Run from the examples environment:
+# Data loader for the examples. AI-written, and Core (it parses and fills values):
+# logged as debt in learning/progress.md until audited (Unit 1.6).
+# Run from the examples environment:
 #
 #     julia --project=examples
 #     julia> include("examples/load_data.jl")
