@@ -9,6 +9,8 @@ once settled.
 """
 module FactorZoo
 
+using TimeSeries, Dates
+
 include("utils.jl")
 # Factors are added here one at a time, each with its spec, docstring and tests.
 

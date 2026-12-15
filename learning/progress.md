@@ -1,10 +1,10 @@
 # Progress: FactorZoo.jl
 
-Sessions since last Mentor review: 0 (last review 2026-12-14)
+Sessions since last Mentor review: 1 (last review 2026-12-14)
 
 ## Scoreboard
 - Cold questions passed: 1/2 (2026-12-11, 1.3 container dispatch: pass; 2026-12-13, 1.6 cache conditions: fail)
-- Predictions right: 4/8 (from 2026-12-11). Misses: after a comment-only edit to the loader, `load_returns()` reads the cache (it read Excel; 2026-12-13); duplicate dates throw in `TimeArray`; reversed dates throw; duplicate column names throw. Known misses before then: `Pkg.test` stops at the first failure; ~150 stocks with interior gaps (actual 0); "only `Float64[]` catches a missing guard".
+- Predictions right: 12/18 (from 2026-12-11; Claude's count for 2026-12-15 is 8/10, learner to confirm). Misses 2026-12-15: "2 tests error" (the package failed to load: `Dates` only in `[extras]`); "4 pass" (0 passed: every `@test_throws` still expected `MethodError`, the edit was not saved). Earlier misses: after a comment-only edit to the loader, `load_returns()` reads the cache (it read Excel; 2026-12-13); duplicate dates throw in `TimeArray`; reversed dates throw; duplicate column names throw. Known misses before then: `Pkg.test` stops at the first failure; ~150 stocks with interior gaps (actual 0); "only `Float64[]` catches a missing guard".
 
 ## Topics
 
@@ -57,21 +57,25 @@ Status terms (from the skill): in progress · solid · confirmed · needs review
 - None open. Parked threads are listed under Rolled Summary.
 
 ## Next Step
+- Answer the two open questions: where in `examples/load_data.jl` the call to `check_timestamps` goes, and whether `allunique(dates) || error(...)` stays once it is there (one sentence why).
+- Decide (for `learning/decisions.md`): `check_timestamps` is the only reason TimeSeries is a dependency of the package. Keep it, or move the check to the loader side / make it take a `Vector{Date}`? Raised 2026-12-15 with the question "is TimeSeries the right package?".
+- Open from 2026-12-11: does `TimeArray{<:Any,<:Any,<:Any}` accept anything plain `TimeArray` would not? (REPL: `TimeArray{<:Any,<:Any,<:Any} == TimeArray`)
 - Resume the loader audit: run `all(length.(string.(colnames(R))) .== 9)` and report the count of failures; decide where the id-format assumption lives (loader, keyword argument, or research script plus `learning/decisions.md`).
 - Then the remaining audit points (line 40 sheet and range; `Date.()` on a DateTime), then step 2: the loader spec as runnable assertions and hand examples.
 - `learning/decisions.md` started 2026-12-14 (Claude drafts, learner gives each falsifier). Pending: falsifiers for the four waiting decisions; the code check of "percent to decimal at load" against the loader is part of the 1.6 audit (learner).
 - Planned cold question (after 2026-12-15): a fresh angle on the cache conditions, e.g. which edits to which files invalidate the cache, or what happens when deserialize fails. (1.6, needs review)
 - Mode: ask at startup (Sprint or Full).
 ## Recent Sessions (Keep Last 5)
+- **2026-12-15** | Piece: `check_timestamps` (date validity, from the 2026-12-14 decision) | Cold Q: none (1.6 recheck due after today) | Max hint: L3 (`=== ts_valid` line given; doctest example block written by Claude as plumbing) | Predictions: 8/10 | Note: tests in `test_utils.jl` with isolated inputs (each trips one guard, `unchecked=true` for the unordered case); all three guards and the return value proven by mutation; `typeof(...) == typeof(...)` shown too weak by a mutant that returns an empty array. Patched by experiment: `@test_throws` semantics (wrong type or no throw is a Fail), `issorted` allows equal neighbours, a blank line detaches a docstring, `[extras]` deps are test-only. Plumbing: root and docs manifests re-resolved after the pull; docs env got Dates and TimeSeries, `DocTestSetup` loads them; DocStringExtensions pinned to 0.9.5 by TimeSeries.
 - **2026-12-14** | Piece: Mentor review | Cold Q: n/a | Max hint: none | Predictions: n/a | Note: top pattern: predicts a guard or error where the library proceeds silently (`TimeArray` duplicates and order, cache rebuild); explained concepts don't stick, experiments do. Calibration 4/8. Lindy: move the loader audit from cache mechanics to value-changing points; GitHub tooling stays plumbing. Transfer: date checks belong on the `TimeArray`, in the loader, and throw. Pruned: review-drill line, Unit 0 decay checks, deep-dive threads parked; core ideas adopted.
 - **2026-12-13** | Piece: loader audit, cache conditions (1.6), Sprint | Cold Q: 1.6 cache conditions, fail (named refresh, cache exists, cache vs workbook; missed loader mtime and failed deserialize) | Max hint: L3 (`@__FILE__` concept, then the `mtime` check line) | Predictions: 0/1 | Note: hole "`@__FILE__` names the Excel file" opened and patched by experiment (cache mtime 02:05 UTC after loader edit 01:25 UTC, so the call read Excel). Plumbing the same day: mojibake in progress.md, CompatHelper missing setup-julia, stale CI and loader comments.
 - **2026-12-11** | Piece: loader audit (1.6) | Cold Q: 1.3 container dispatch, pass | Max hint: L2 (ternary; concepts for `include`, `@__FILE__`, macros on request) | Predictions: 4/7 | Note: earlier the same day pushed without `git commit` (git-areas hole variant, patched); negated the cache condition with "and" instead of "or" (patched); found that `TimeArray` silently accepts duplicate dates and renames duplicate names; added `allunique` guards and loader-mtime cache invalidation.
 - **2026-12-09** | Piece: `count_interior_gaps` | Cold Q: not asked (planned git-staging check skipped) | Max hint: L3 (syntax lines for assignment and for flipping a predicate) | Predictions: not counted | Note: full loop; real data gave 0 interior gaps against a guess of ~150, and a planted `NaN` confirmed the pipeline sees gaps.
-- **2026-12-11** | Piece: migration to the lindy-tutor-mentor skill | Cold Q: n/a | Max hint: none | Predictions: n/a | Note: progress.md moved to the new template; `learning/analysis-rules.md` copied; loader logged as debt.
 
 ## Rolled Summary (Older Sessions)
 - **2026-12-03 placement:** 0.1 and 0.4 skipped; holes on Revise structs and stdlibs patched by experiment; ran two probes before predicting.
 - **2026-12-03 first commit:** decided what to track (examples Manifest yes, vendor data no); commit a5ff71b.
+- **2026-12-11 migration:** progress.md moved to the lindy-tutor-mentor template; `learning/analysis-rules.md` copied; loader logged as debt.
 - **2026-12-03 setup:** skeleton, examples environment (FactorZoo, Alphalytics, TimeSeries, XLSX) and loader built by the AI.
 - **2026-12-09 detail:** `count_interior_gaps` in `src/utils.jl` is internal, has a lenient `RealVec` signature (it is a diagnostic), a local `isgap`, a guard for no valid values, and counts on a view. 15 tests in `test/test_utils.jl`; removing the guard gave 5 errors, as predicted. Commit b5d8936, pushed to GitHub; tests green on Julia 1.10, 1 and pre-release; docs job red on the doctest.
 - **Decisions to move into `learning/decisions.md` (Claude drafts, learner gives falsifier; profiling pass logged 2026-12-14):** convert percent returns to decimals once, at load; missing data becomes `NaN` once, at load; diagnostics accept lenient input types, computations are strict; date validity (sorted, unique) is checked by its own function on the `TimeArray`, run in the loader, and throws on failure, because a factor on a `Vector{Float64}` cannot see dates (2026-12-14). Also log the 2026-12-09 interior-gap count as a profiling pass.

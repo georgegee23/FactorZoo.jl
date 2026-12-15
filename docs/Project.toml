@@ -1,6 +1,8 @@
 [deps]
+Dates = "ade2ca70-3891-5945-98fb-dc099432e06a"
 Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
 FactorZoo = "1dcdbb40-f313-4fbc-85b0-1d13377ae7ae"
+TimeSeries = "9e3dc215-6440-5c97-bce1-76c03772f85e"
 
 [sources]
 FactorZoo = {path = ".."}

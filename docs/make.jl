@@ -1,7 +1,7 @@
 using FactorZoo
 using Documenter
 
-DocMeta.setdocmeta!(FactorZoo, :DocTestSetup, :(using FactorZoo); recursive=true)
+DocMeta.setdocmeta!(FactorZoo, :DocTestSetup, :(using FactorZoo, Dates, TimeSeries); recursive=true)
 
 makedocs(;
     modules=[FactorZoo],

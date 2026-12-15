@@ -2,6 +2,42 @@
 const RealVec = AbstractVector{<:Union{Real, Missing}}
 
 """
+    check_timestamps(ta) -> TimeArray
+
+The function checks if the timestamps in a TimeArray are valid.
+
+TimeArray timestamps are valid if they are unique, ordered, and exist. 
+
+The function returns the ta if checks pass. It throws an ArgumentError otherwise under the three conditions. It checks order even though the constructor normally sorts in case the ta is unchecked argument is set to true: TimeArray(...; unchecked=true).
+
+# Examples
+```jldoctest
+julia> ok = TimeArray([Date(2021, 1, 31), Date(2021, 2, 28)], [1.0, 2.0]);
+
+julia> FactorZoo.check_timestamps(ok) === ok
+true
+
+julia> dup = TimeArray([Date(2021, 1, 31), Date(2021, 1, 31)], [1.0, 2.0]);
+
+julia> FactorZoo.check_timestamps(dup)
+ERROR: ArgumentError: Duplicate timestamps
+Stacktrace:
+[...]
+```
+"""
+function check_timestamps(ta::TimeArray{<:Any, <:Any, <:Any})
+
+    dates = timestamp(ta)
+
+    (length(dates) > 0) || throw(ArgumentError("Timestamps vector is empty"))
+    allunique(dates) || throw(ArgumentError("Duplicate timestamps"))
+    issorted(dates) || throw(ArgumentError("Timestamps are not in order"))
+
+    return ta
+end
+
+
+"""
     count_interior_gaps(v) -> Int
 
 The function returns the number of interior NaN and/or missing values.

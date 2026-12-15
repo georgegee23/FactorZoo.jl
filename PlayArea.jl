@@ -30,8 +30,8 @@ function check_dates(ta::TimeArray{<:Any, <:Any, <:Any})
     dates = timestamp(ta)
 
     (length(dates) > 0) || throw(ArgumentError("Dates vector is empty"))
-    allunique(dates) || throw(ArgumentError("Dates are not unique"))
-    issorted(dates) || throw(ArgumentError("Dates are not sorted"))
+    allunique(dates) || throw(ArgumentError("Duplicate Dates"))
+    issorted(dates) || throw(ArgumentError("Dates are not in order"))
 
     return ta
 end

@@ -1,5 +1,5 @@
 using FactorZoo
-using Test
+using Test, Dates, TimeSeries
 
 @testset "FactorZoo.jl" begin
     # One testset per factor, starting with the hand-computed examples

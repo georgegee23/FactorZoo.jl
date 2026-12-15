@@ -4,6 +4,7 @@ version = "0.1.0-DEV"
 authors = ["George Georgiev <georgegi86@gmail.com> and contributors"]
 
 [deps]
+Dates = "ade2ca70-3891-5945-98fb-dc099432e06a"
 TimeSeries = "9e3dc215-6440-5c97-bce1-76c03772f85e"
 
 [compat]
@@ -13,8 +14,7 @@ TimeSeries = "0.26"
 julia = "1.10"
 
 [extras]
-Dates = "ade2ca70-3891-5945-98fb-dc099432e06a"
 Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
 
 [targets]
-test = ["Dates", "Test"]
+test = ["Test"]
