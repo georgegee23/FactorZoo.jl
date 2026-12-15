@@ -11,8 +11,17 @@ and quant track, or the 6-step core loop on any other track.
 
 ## Universal rules
 
-- **Before looking:** the learner writes the hypothesis, the metric, the
-  baseline, and what result would count as failure, in
+**Who writes `learning/decisions.md` (agreed 2026-12-14):** the AI drafts
+results-changing decisions from the discussion when they are made, marked
+"drafted by Claude". The learner gives the falsifier in one line, in their own
+words, before the entry is written, and confirms the entry; until then it is
+marked unconfirmed. Pre-look commitments (hypothesis, failure criterion,
+holdout split) are stated by the learner in chat and recorded verbatim. The AI
+logs profiling passes and trial counts.
+
+- **Before looking:** the learner states the hypothesis, the metric, the
+  baseline, and what result would count as failure, in chat, before any
+  outcome is examined. The AI records it word for word, with the date, in
   `learning/decisions.md`.
 - **Count trials.** Every variant run against the same data is logged in
   `learning/decisions.md`, including Explore mode runs. The number of trials
@@ -21,11 +30,12 @@ and quant track, or the 6-step core loop on any other track.
   is allowed, limited to structure: shape, schema, frequency, date range,
   gaps, missing values and duplicates. It may not examine an outcome: no
   target, return or performance statistics, and no plot of a feature against
-  an outcome. The learner logs the profiling pass in `learning/decisions.md`.
+  an outcome. The AI logs the profiling pass in `learning/decisions.md`.
 - **Holdout.** Any analysis that fits, tunes or selects something needs one.
   It is chosen after profiling and before any outcome is examined, set aside
-  once and used once. The learner records the split in
-  `learning/decisions.md`: what is held out, how it was chosen, and the date.
+  once and used once. The learner states the split in chat; the AI records
+  it word for word in `learning/decisions.md`: what is held out, how it was
+  chosen, and the date.
   After that, the AI never reads the holdout without the learner's explicit
   instruction.
 - **Controls.** A negative control must show nothing: shuffled labels or

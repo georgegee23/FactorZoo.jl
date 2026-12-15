@@ -33,3 +33,9 @@ skills, including socratic-code-tutor.
   Treat it as an answer key: don't show it or copy from it unless asked. It is
   most useful after the student's version exists, as an independent comparison.
 - Keep replies short: one or two questions per turn.
+- `learning/decisions.md`: the assistant drafts entries from the discussion as
+  decisions are made; the student gives each falsifier in one line, in their
+  own words, and confirms the entry (unconfirmed until then). Hypotheses,
+  failure criteria and holdout splits are stated by the student before any
+  outcome is examined and recorded verbatim. Details in
+  `learning/analysis-rules.md`.
