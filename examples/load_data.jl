@@ -4,7 +4,8 @@
 #
 #     julia --project=examples
 #     julia> include("examples/load_data.jl")
-#     julia> R = load_returns()
+#     julia> R = load_returns()      # checked TimeArray, for computation
+#     julia> d, ids, v = load_raw()  # raw pieces, for inspection when R fails
 
 using XLSX, TimeSeries, Dates, Serialization
 using FactorZoo
@@ -20,16 +21,17 @@ _cell(x) = ismissing(x) ? NaN :
            error("unexpected cell value $(repr(x)) in $(basename(XLSX_FILE))")
 
 """
-    load_returns(; refresh = false) -> TimeArray
+    load_raw(; refresh = false) -> (dates, ids, vals)
 
-The returns workbook as it is: one row per date, one column per security
-identifier (column header), values unchanged except that empty cells become
-`NaN`. No cleaning and no unit conversion.
+The returns workbook exactly as read, for inspection: `dates` is column A,
+`ids` is the header row after A1, `vals` is everything else. Nothing is
+converted, renamed or sorted, so junk cells such as `"N/A"` come back as they
+are. Throws only if the file's structure can't be read (no 'Date' in A1).
 
-The first call reads the Excel file (slow) and caches the result in
+The first call reads the Excel file (slow) and caches these raw pieces in
 `examples/data/`; later calls read the cache. Pass `refresh = true` to rebuild it.
 """
-function load_returns(; refresh::Bool = false)
+function load_raw(; refresh::Bool = false)
     if !refresh && isfile(CACHE_FILE) && mtime(CACHE_FILE) >= mtime(XLSX_FILE) &&
     mtime(CACHE_FILE) >= mtime(@__FILE__)
         try
@@ -41,17 +43,33 @@ function load_returns(; refresh::Bool = false)
     raw = XLSX.readxlsx(XLSX_FILE)["Values"][:]      # Matrix{Any}; row 1 is the header
     header = raw[1, :]
     header[1] == "Date" || error("expected 'Date' in cell A1, found $(repr(header[1]))")
-    
-    dates = Date.(raw[2:end, 1])
-    
-    ids   = Symbol.(string.(header[2:end]))
+
+    pieces = (raw[2:end, 1], header[2:end], raw[2:end, 2:end])
+    serialize(CACHE_FILE, pieces)
+    return pieces
+end
+
+"""
+    load_returns(; refresh = false) -> TimeArray
+
+The returns workbook as a `TimeArray`: one row per date, one column per security
+identifier, values unchanged except that empty cells become `NaN`. No cleaning
+and no unit conversion.
+
+Built from `load_raw` on every call, so every check runs every time, cached or
+not: dates must parse, ids must be unique, cells must be numbers or empty, and
+`FactorZoo.check_timestamps` must pass. When one fails, use `load_raw()` to look.
+"""
+function load_returns(; refresh::Bool = false)
+    raw_dates, raw_ids, raw_vals = load_raw(; refresh)
+
+    dates = Date.(raw_dates)
+
+    ids   = Symbol.(string.(raw_ids))
     allunique(ids) || error("duplicate ids")
-    
-    vals  = _cell.(raw[2:end, 2:end])
+
+    vals  = _cell.(raw_vals)
     ta = TimeArray(dates, vals, ids)
 
-    ta = FactorZoo.check_timestamps(ta)
-    
-    serialize(CACHE_FILE, ta)
-    return ta
+    return FactorZoo.check_timestamps(ta)
 end
