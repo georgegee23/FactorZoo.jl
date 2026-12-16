@@ -72,7 +72,16 @@ function count_interior_gaps(v::RealVec)
   
 end
 
+"""
+    return_to_index(v) --> v
 
+    The function take in a TimeArray of returns and outputs a TimeArray containing the index values.
+
+    Returns are expected to be in decimal format 0.05 not 5. 
+
+
+    
+"""
 function returns_to_index(v::RealVec)
 
     return error("returns_to_index: not implemented yet")
