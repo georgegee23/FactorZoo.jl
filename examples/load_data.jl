@@ -7,6 +7,7 @@
 #     julia> R = load_returns()
 
 using XLSX, TimeSeries, Dates, Serialization
+using FactorZoo
 
 const DATA_DIR   = joinpath(@__DIR__, "data")
 const XLSX_FILE  = joinpath(DATA_DIR, "202611RETURNS.xlsx")
@@ -42,13 +43,14 @@ function load_returns(; refresh::Bool = false)
     header[1] == "Date" || error("expected 'Date' in cell A1, found $(repr(header[1]))")
     
     dates = Date.(raw[2:end, 1])
-    allunique(dates) || error("duplicate dates")
     
     ids   = Symbol.(string.(header[2:end]))
     allunique(ids) || error("duplicate ids")
     
     vals  = _cell.(raw[2:end, 2:end])
-    ta = TimeArray(dates, vals, ids)     
+    ta = TimeArray(dates, vals, ids)
+
+    ta = FactorZoo.check_timestamps(ta)
     
     serialize(CACHE_FILE, ta)
     return ta
