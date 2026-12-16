@@ -25,7 +25,7 @@ Stacktrace:
 [...]
 ```
 """
-function check_timestamps(ta::TimeArray{<:Any, <:Any, <:Any})
+function check_timestamps(ta::TimeArray)
 
     dates = timestamp(ta)
 
