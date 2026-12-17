@@ -51,3 +51,29 @@ end
     @test_throws ArgumentError check_timestamps(ts_duplicates)
 
 end
+
+@testset "returns_to_index" begin
+
+    @test isapprox(
+        returns_to_index([0.10, -0.50, 0.20]), 
+        [1.1, 0.55, 0.66], 
+        nans = true
+        )
+    @test isapprox(
+        returns_to_index([NaN, 0.10, 0.10, NaN]), 
+        [NaN, 1.1, 1.21, NaN], 
+        nans = true
+        )
+    @test isapprox(
+        returns_to_index([0.10, -1.0, NaN]), 
+        [1.1, 0.0, NaN], 
+        nans = true
+        )
+
+    @test_throws ArgumentError returns_to_index([0.10, -1.0, 0.0])
+    @test_throws ArgumentError returns_to_index([0.10, NaN, 0.10])
+    @test_throws ArgumentError returns_to_index([0.10, -2.0, 0.10])
+
+end
+
+    
